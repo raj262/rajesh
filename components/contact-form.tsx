@@ -2,7 +2,7 @@
 
 import { budgetOptions, serviceOptions, studio } from "@/lib/aurek";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FormEvent, KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { FormEvent, KeyboardEvent as ReactKeyboardEvent, useEffect, useId, useRef, useState } from "react";
 
 type Fields = {
   name: string;
@@ -260,7 +260,7 @@ function Select({
     const onPointer = (event: MouseEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
-    const onKey = (event: KeyboardEvent) => {
+    const onKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("mousedown", onPointer);
@@ -276,7 +276,7 @@ function Select({
     setOpen(false);
   }
 
-  function onTriggerKey(event: KeyboardEvent<HTMLButtonElement>) {
+  function onTriggerKey(event: ReactKeyboardEvent<HTMLButtonElement>) {
     if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       setOpen(true);
@@ -284,7 +284,7 @@ function Select({
     }
   }
 
-  function onListKey(event: KeyboardEvent<HTMLUListElement>) {
+  function onListKey(event: ReactKeyboardEvent<HTMLUListElement>) {
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setActive((current) => (current + 1) % options.length);

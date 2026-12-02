@@ -32,7 +32,7 @@ export function Preloader() {
       {gone ? null : (
         <motion.div
           className="fixed inset-0 z-[80] flex flex-col bg-ink text-white"
-          exit={{ yPercent: -100 }}
+          exit={{ y: "-100%" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="flex items-start justify-between px-6 pt-6 text-[11px] tracking-[0.16em] uppercase">

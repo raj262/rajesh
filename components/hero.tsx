@@ -28,7 +28,9 @@ export function Hero() {
       );
 
     gsap.ticker.wake();
-    return () => timeline.kill();
+    return () => {
+      timeline.kill();
+    };
   }, []);
 
   return (
